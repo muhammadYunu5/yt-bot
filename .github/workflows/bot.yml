@@ -1,0 +1,40 @@
+name: YouTube izoh boti
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # har 10 daqiqada
+  workflow_dispatch:          # qo'lda ishga tushirish
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-bot
+  cancel-in-progress: false
+
+jobs:
+  javob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Izohlarga javob berish
+        env:
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: python bot.py
+      - name: Keepalive (GitHub 60 kunda jadvalni o'chirmasligi uchun)
+        if: github.event_name == 'schedule'
+        run: |
+          last=$(git log -1 --format=%ct); now=$(date +%s)
+          if [ $((now - last)) -gt 2592000 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            date -u > .keepalive && git add .keepalive && git commit -m "keepalive" && git push
+          fi
