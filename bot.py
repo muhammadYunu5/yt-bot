@@ -43,12 +43,19 @@ def javob_tanla(izoh_id, oldingi):
 def youtube():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
+    cid = os.environ.get("CLIENT_ID", "").strip()
+    sec = os.environ.get("CLIENT_SECRET", "").strip()
+    rt = os.environ.get("REFRESH_TOKEN", "").strip()
+    # Tekshiruv (qiymatlarni ko'rsatmaydi, faqat uzunligi va shakli)
+    print(f"CLIENT_ID: {len(cid)} belgi, to'g'ri shakl: {cid.endswith('.apps.googleusercontent.com')}")
+    print(f"CLIENT_SECRET: {len(sec)} belgi, to'g'ri shakl: {sec.startswith('GOCSPX-')}")
+    print(f"REFRESH_TOKEN: {len(rt)} belgi, to'g'ri shakl: {rt.startswith('1//')}")
     creds = Credentials(
         None,
-        refresh_token=os.environ["REFRESH_TOKEN"],
+        refresh_token=rt,
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=os.environ["CLIENT_ID"],
-        client_secret=os.environ["CLIENT_SECRET"],
+        client_id=cid,
+        client_secret=sec,
         scopes=SCOPES,
     )
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
