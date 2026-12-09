@@ -30,6 +30,7 @@ JAVOBLAR = [
 BOSHLANISH = "2026-12-07T16:00:00Z"
 BIR_MARTADA_MAX = 10   # bir ishga tushishda ko'pi bilan nechta javob (kunlik limit uchun)
 SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
+CLIENT_ID = "988964090046-ot7g17bmj4krf8o973eeqn70h3jvg6ol.apps.googleusercontent.com"
 # ======================
 
 
@@ -43,7 +44,7 @@ def javob_tanla(izoh_id, oldingi):
 def youtube():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
-    cid = os.environ.get("CLIENT_ID", "").strip()
+    cid = CLIENT_ID  # ochiq ID (maxfiy emas)
     sec = os.environ.get("CLIENT_SECRET", "").strip()
     rt = os.environ.get("REFRESH_TOKEN", "").strip()
     # Tekshiruv (qiymatlarni ko'rsatmaydi, faqat uzunligi va shakli)
