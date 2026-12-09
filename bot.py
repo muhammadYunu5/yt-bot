@@ -80,6 +80,10 @@ def izohlar(yt, kanal):
         if t["snippet"].get("totalReplyCount", 0) > len(javoblar):
             javoblar = yt.comments().list(part="snippet", parentId=top["id"], maxResults=100).execute().get("items", [])
         natija.append({
+            "video": t["snippet"].get("videoId", ""),
+            "javoblar_matni": [j["snippet"].get("textOriginal", j["snippet"].get("textDisplay", ""))
+                               for j in javoblar
+                               if j["snippet"].get("authorChannelId", {}).get("value") == kanal],
             "id": top["id"],
             "sana": s.get("publishedAt", ""),
             "matn": s.get("textDisplay", ""),
@@ -105,7 +109,7 @@ def ishga_tushir(yt, kanal, royxat):
         try:
             javob_yoz(yt, iz["id"], JAVOBLAR[oldingi])
             yozildi += 1
-            print(f"✅ Javob yozildi ({oldingi + 1}-matn): \"{iz['matn'][:40]}\"")
+            print(f"✅ Javob yozildi ({oldingi + 1}-matn): \"{iz['matn'][:40]}\" | video: https://youtu.be/{iz.get('video', '')}")
         except Exception as e:
             print(f"❌ Javob yozilmadi: {e}")
     print(f"Jami: {yozildi} ta yangi javob.")
@@ -132,9 +136,29 @@ def sinov():
     sys.exit(1 if xato else 0)
 
 
+def hisobot(yt, kanal):
+    """Bot javob bergan izohlar va ularning videolari ro'yxati."""
+    bot_matnlari = {m.strip() for m in JAVOBLAR}
+    topildi = [iz for iz in izohlar(yt, kanal)
+               if any(j.strip() in bot_matnlari for j in iz["javoblar_matni"])]
+    idlar = sorted({iz["video"] for iz in topildi if iz["video"]})
+    nomlar = {}
+    if idlar:
+        res = yt.videos().list(part="snippet", id=",".join(idlar)).execute()
+        nomlar = {v["id"]: v["snippet"]["title"] for v in res.get("items", [])}
+    print(f"\n===== BOT JAVOB BERGAN IZOHLAR: {len(topildi)} ta =====")
+    for iz in sorted(topildi, key=lambda x: x["sana"]):
+        print(f"🎬 {nomlar.get(iz['video'], '?')}")
+        print(f"   https://youtu.be/{iz['video']}")
+        print(f"   💬 \"{iz['matn'][:80]}\"  ({iz['sana'][:16].replace('T', ' ')} UTC)")
+
+
 if __name__ == "__main__":
     if "--test" in sys.argv:
         sinov()
     yt = youtube()
+    if "--hisobot" in sys.argv:
+        hisobot(yt, kanal_id(yt))
+        sys.exit(0)
     k = kanal_id(yt)
     ishga_tushir(yt, k, izohlar(yt, k))

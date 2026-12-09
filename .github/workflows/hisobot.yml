@@ -1,0 +1,21 @@
+name: Hisobot - bot javob bergan izohlar
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hisobot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Ro'yxatni chiqarish
+        env:
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: python bot.py --hisobot
