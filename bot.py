@@ -145,7 +145,8 @@ def hisobot(yt, kanal):
     """Bot javob bergan izohlar va ularning videolari ro'yxati."""
     bot_matnlari = {m.strip() for m in JAVOBLAR}
     topildi = [iz for iz in izohlar(yt, kanal)
-               if any(j.strip() in bot_matnlari for j in iz["javoblar_matni"])]
+               if any(j.strip() in bot_matnlari or "IdealTechnoLid_bot" in j
+                      for j in iz["javoblar_matni"])]
     idlar = sorted({iz["video"] for iz in topildi if iz["video"]})
     nomlar = {}
     if idlar:
