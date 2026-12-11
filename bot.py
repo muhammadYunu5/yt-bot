@@ -10,19 +10,24 @@ import sys
 
 # ===== SOZLAMALAR =====
 JAVOBLAR = [
-    "Assalomu alaykum! To'liq ma'lumot uchun +998712031040 raqamiga qo'ng'iroq qiling. "
+    "Assalomu alaykum! To'liq ma'lumot uchun qo'ng'iroq qiling:\n"
+    "📞 +998712031040\n📞 +998712021040\n📞 +998712081040\n"
     "Telegramdan bog'lanish uchun 👇\nhttps://t.me/IdealTechnoLid_bot",
 
-    "Assalomu alaykum! Izohingiz uchun rahmat 🙏 Batafsil ma'lumot: +998712031040. "
+    "Assalomu alaykum! Izohingiz uchun rahmat 🙏 Batafsil ma'lumot:\n"
+    "📞 +998712031040\n📞 +998712021040\n📞 +998712081040\n"
     "Telegramda yozish uchun 👇\nhttps://t.me/IdealTechnoLid_bot",
 
-    "Assalomu alaykum! Savolingizga to'liq javob olish uchun qo'ng'iroq qiling: +998712031040 📞 "
+    "Assalomu alaykum! Savolingizga to'liq javob olish uchun qo'ng'iroq qiling:\n"
+    "📞 +998712031040\n📞 +998712021040\n📞 +998712081040\n"
     "Yoki Telegram orqali yozing 👇\nhttps://t.me/IdealTechnoLid_bot",
 
-    "Assalomu alaykum! Barcha ma'lumotni mutaxassisimiz aytib beradi: +998712031040 ☎️ "
+    "Assalomu alaykum! Barcha ma'lumotni mutaxassisimiz aytib beradi:\n"
+    "☎️ +998712031040\n☎️ +998712021040\n☎️ +998712081040\n"
     "Telegramdan bog'lanish 👇\nhttps://t.me/IdealTechnoLid_bot",
 
-    "Assalomu alaykum! Qiziqishingiz uchun rahmat 😊 Qo'ng'iroq qiling: +998712031040 "
+    "Assalomu alaykum! Qiziqishingiz uchun rahmat 😊 Qo'ng'iroq qiling:\n"
+    "📞 +998712031040\n📞 +998712021040\n📞 +998712081040\n"
     "yoki Telegramdan yozing 👇\nhttps://t.me/IdealTechnoLid_bot",
 ]
 
